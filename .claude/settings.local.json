@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:harlerunner.de)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(mkdir -p /Users/chyars/Desktop/depop/.claude)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(ipconfig getifaddr *)",
+      "Bash(npx tsc *)",
+      "Bash(npx vite *)",
+      "Bash(node_modules/.bin/vite build *)",
+      "Bash(git add *)"
+    ]
+  }
+}

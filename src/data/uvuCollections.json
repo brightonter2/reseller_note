@@ -1,0 +1,293 @@
+{
+  "drops": [
+    {
+      "id": "drop-01",
+      "number": 1,
+      "name": "Toscana",
+      "date": "2025-05-13",
+      "models": [
+        "Half Tights Snake Print",
+        "Split Shorts Toscana",
+        "T-shirt Toscana",
+        "Tank Top Toscana"
+      ]
+    },
+    {
+      "id": "drop-02",
+      "number": 2,
+      "name": "Training Club",
+      "date": "2025-06-03",
+      "models": [
+        "Training Shorts Pink Print",
+        "T-shirt Training Club",
+        "Training Pants",
+        "Sports Bra Training Club"
+      ]
+    },
+    {
+      "id": "drop-03",
+      "number": 3,
+      "name": "Paris",
+      "date": "2025-06-15",
+      "models": [
+        "Marathon Racing Vest Paris",
+        "Split Shorts Paris",
+        "Marathon T-shirt Paris",
+        "Running Tank Paris"
+      ]
+    },
+    {
+      "id": "drop-04",
+      "number": 4,
+      "name": "Drop 04",
+      "date": "2025-07-27",
+      "models": [
+        "Half Tights Blue",
+        "Split Shorts Drop 04",
+        "T-shirt Drop 04"
+      ]
+    },
+    {
+      "id": "drop-05",
+      "number": 5,
+      "name": "Dolomiti",
+      "date": "2025-08-31",
+      "models": [
+        "Split Shorts Dolomiti",
+        "Half Tight 2.0 Volt",
+        "T-shirt Dolomiti",
+        "Racing Vest Dolomiti"
+      ]
+    },
+    {
+      "id": "drop-06",
+      "number": 6,
+      "name": "Chicago",
+      "date": "2025-10-26",
+      "models": [
+        "T-shirt Chicago Blue",
+        "T-shirt Chicago Red",
+        "Split Shorts Chicago Blue",
+        "Split Shorts Chicago Red",
+        "Racing Vest Chicago"
+      ]
+    },
+    {
+      "id": "drop-07",
+      "number": 7,
+      "name": "Winter Drop",
+      "date": "2025-11-02",
+      "models": [
+        "Winter Jacket",
+        "Winter Running Pants",
+        "Base Layer Long Sleeve",
+        "Thermal Half Zip"
+      ]
+    },
+    {
+      "id": "drop-08",
+      "number": 8,
+      "name": "Elite Running",
+      "date": "2025-11-23",
+      "models": [
+        "Elite T-shirt",
+        "Elite Split Shorts",
+        "Elite Racing Vest",
+        "Elite Half Tights",
+        "Elite Singlet"
+      ]
+    },
+    {
+      "id": "drop-09",
+      "number": 9,
+      "name": "Winter Drop 2",
+      "date": "2025-12-07",
+      "models": [
+        "Base Layer Mustard",
+        "Half Zip Mustard",
+        "Winter Running Tights",
+        "Thermal Vest"
+      ]
+    },
+    {
+      "id": "drop-10",
+      "number": 10,
+      "name": "Valencia",
+      "date": "2025-12-14",
+      "models": [
+        "Racing Vest Valencia",
+        "Split Shorts Valencia",
+        "T-shirt Valencia",
+        "Half Tights Valencia",
+        "Quarter-Zip Valencia"
+      ]
+    },
+    {
+      "id": "drop-11",
+      "number": 11,
+      "name": "Archive Sale",
+      "date": "2025-12-26",
+      "models": [
+        "Archive Half Tights",
+        "Archive Split Shorts",
+        "Archive T-shirt",
+        "Archive Jacket",
+        "Archive Tank Top"
+      ]
+    },
+    {
+      "id": "drop-12",
+      "number": 12,
+      "name": "Outline",
+      "date": "2026-02-01",
+      "models": [
+        "Outline T-shirt",
+        "Outline Split Shorts",
+        "Outline Half Tights",
+        "Outline Racing Vest"
+      ]
+    },
+    {
+      "id": "drop-13",
+      "number": 13,
+      "name": "Beautiful Suffering",
+      "date": "2026-02-22",
+      "models": [
+        "T-shirt Red Beautiful Suffering",
+        "Performance Shorts Beautiful Suffering",
+        "Racing Vest Beautiful Suffering",
+        "Half Tights Beautiful Suffering"
+      ]
+    },
+    {
+      "id": "drop-14",
+      "number": 14,
+      "name": "Tokyo",
+      "date": "2026-03-01",
+      "models": [
+        "Blue Split Shorts Tokyo",
+        "Racing Vest Tokyo",
+        "Mesh Top Tokyo",
+        "Half Tights Tokyo",
+        "T-shirt Tokyo"
+      ]
+    },
+    {
+      "id": "drop-15",
+      "number": 15,
+      "name": "Tokyo+",
+      "date": "2026-03-02",
+      "models": [
+        "Split Shorts Tokyo+",
+        "Racing Vest Tokyo+",
+        "T-shirt Tokyo+",
+        "Mesh Top Tokyo+"
+      ]
+    },
+    {
+      "id": "drop-16",
+      "number": 16,
+      "name": "Seoul",
+      "date": "2026-03-15",
+      "models": [
+        "Half Tights Seoul (New Design)",
+        "T-shirt Seoul",
+        "Split Shorts Seoul",
+        "Racing Vest Seoul"
+      ]
+    },
+    {
+      "id": "drop-17",
+      "number": 17,
+      "name": "Seoul+",
+      "date": "2026-03-18",
+      "models": [
+        "Half Tights Seoul+",
+        "Racing Vest Seoul+",
+        "T-shirt Seoul+",
+        "Split Shorts Seoul+"
+      ]
+    },
+    {
+      "id": "drop-18",
+      "number": 18,
+      "name": "Spring Running",
+      "date": "2026-04-05",
+      "models": [
+        "Split Shorts Pink",
+        "Quarter-Zip Spring",
+        "T-shirt Spring Running",
+        "Running Tights Spring"
+      ]
+    },
+    {
+      "id": "drop-19",
+      "number": 19,
+      "name": "Elite Race Kit",
+      "date": "2026-04-12",
+      "models": [
+        "Elite Race Singlet",
+        "Elite Race Shorts",
+        "Elite Race Half Tights",
+        "Elite Race Jacket",
+        "Elite Race Vest"
+      ]
+    },
+    {
+      "id": "drop-20",
+      "number": 20,
+      "name": "Spring Running Drop 2",
+      "date": "2026-04-19",
+      "models": [
+        "Split Shorts Black",
+        "T-shirt Light Yellow",
+        "T-shirt Light Grey",
+        "Running Tights Drop 20"
+      ]
+    },
+    {
+      "id": "drop-21",
+      "number": 21,
+      "name": "London '26",
+      "date": "2026-05-03",
+      "models": [
+        "Full Length Tights London",
+        "T-shirt London Special",
+        "Racing Vest London",
+        "Crop Top London",
+        "Split Shorts London"
+      ]
+    },
+    {
+      "id": "drop-22",
+      "number": 22,
+      "name": "Spring Running Looks",
+      "date": "2026-05-15",
+      "models": [
+        "Split Shorts Restock",
+        "Half Tights Restock",
+        "T-shirt Restock",
+        "Racing Vest Restock"
+      ]
+    }
+  ],
+  "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+  "conditions": ["มือ 1", "มือ 2 สภาพดี"],
+  "itemTypes": [
+    "Half Tights",
+    "Split Shorts",
+    "T-shirt",
+    "Tank Top / Singlet",
+    "Quarter-Zip",
+    "Racing Vest",
+    "Mesh Top",
+    "Base Layer",
+    "Jacket",
+    "Running Tights",
+    "Training Pants",
+    "Shorts",
+    "Crop Top",
+    "Sports Bra",
+    "Thermal Half Zip"
+  ]
+}
