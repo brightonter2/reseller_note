@@ -75,6 +75,9 @@ export function calcLotSummary(lot, allItems, useEstimate = false) {
     actualProfit: actualRevenue - soldCost,
     projectedProfit: totalProjected - totalCost,
     margin: totalProjected > 0 ? ((totalProjected - totalCost) / totalProjected) * 100 : 0,
+    actualMargin: actualRevenue > 0
+      ? ((actualRevenue - soldCost) / actualRevenue) * 100
+      : (soldCost > 0 ? -100 : 0),
   };
 }
 

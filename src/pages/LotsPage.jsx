@@ -13,7 +13,8 @@ const COLS = [
   { key: 'totalCost',       label: 'ต้นทุน',        sortFn: (a, b) => a.totalCost - b.totalCost },
   { key: 'actualRevenue',   label: 'รายได้จริง',    sortFn: (a, b) => a.actualRevenue - b.actualRevenue },
   { key: 'projectedProfit', label: 'กำไร (คาด)',    sortFn: (a, b) => a.projectedProfit - b.projectedProfit },
-  { key: 'margin',          label: 'มาร์จิ้น',      sortFn: (a, b) => a.margin - b.margin },
+  { key: 'actualProfit',    label: 'กำไรจริง',      sortFn: (a, b) => a.actualProfit - b.actualProfit },
+  { key: 'margin',          label: 'มาร์จิ้น (คาด/จริง)', sortFn: (a, b) => a.margin - b.margin },
 ];
 
 export default function LotsPage({ store, navigate }) {
@@ -61,9 +62,14 @@ export default function LotsPage({ store, navigate }) {
     totalCost:       selRows.reduce((s, r) => s + r.totalCost, 0),
     actualRevenue:   selRows.reduce((s, r) => s + r.actualRevenue, 0),
     projectedProfit: selRows.reduce((s, r) => s + r.projectedProfit, 0),
+    actualProfit:    selRows.reduce((s, r) => s + r.actualProfit, 0),
     totalProjected:  selRows.reduce((s, r) => s + r.totalProjected, 0),
+    soldCost:        selRows.reduce((s, r) => s + (r.actualRevenue - r.actualProfit), 0),
   }), [selRows]);
   const selMargin = sel.totalProjected > 0 ? (sel.projectedProfit / sel.totalProjected) * 100 : 0;
+  const selActualMargin = sel.actualRevenue > 0
+    ? (sel.actualProfit / sel.actualRevenue) * 100
+    : (sel.soldCost > 0 ? -100 : 0);
 
   // ── lot CRUD ─────────────────────────────────────────────────────
   function handleSave(data) {
@@ -113,7 +119,7 @@ export default function LotsPage({ store, navigate }) {
               ล้างการเลือก
             </button>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
             <div className="bg-white rounded-xl px-3 py-2.5 border border-indigo-100">
               <p className="text-xs text-slate-400">สินค้ารวม</p>
               <p className="font-semibold text-slate-800 mt-0.5">
@@ -140,10 +146,21 @@ export default function LotsPage({ store, navigate }) {
               </p>
             </div>
             <div className="bg-white rounded-xl px-3 py-2.5 border border-indigo-100">
-              <p className="text-xs text-slate-400">มาร์จิ้น</p>
+              <p className="text-xs text-slate-400">กำไรจริง</p>
+              <p className={`font-semibold mt-0.5 ${sel.actualProfit >= 0 ? 'text-emerald-600' : 'text-rose-500'}`}>
+                {sel.actualProfit >= 0 ? '+' : ''}{fmt.thb(sel.actualProfit)}
+              </p>
+            </div>
+            <div className="bg-white rounded-xl px-3 py-2.5 border border-indigo-100">
+              <p className="text-xs text-slate-400">มาร์จิ้น (คาด/จริง)</p>
               <p className={`font-semibold mt-0.5 ${selMargin >= 0 ? 'text-emerald-600' : 'text-rose-500'}`}>
                 {fmt.pct(selMargin)}
               </p>
+              {sel.soldCount > 0 && (
+                <p className={`text-xs ${selActualMargin >= 0 ? 'text-emerald-500' : 'text-rose-400'}`}>
+                  จริง {fmt.pct(selActualMargin)}
+                </p>
+              )}
             </div>
           </div>
         </div>
@@ -192,7 +209,7 @@ export default function LotsPage({ store, navigate }) {
               </thead>
 
               <tbody className="divide-y divide-slate-50">
-                {sorted.map(({ lot, itemCount, soldCount, totalCost, actualRevenue, projectedProfit, margin }) => {
+                {sorted.map(({ lot, itemCount, soldCount, totalCost, actualRevenue, projectedProfit, actualProfit, margin, actualMargin }) => {
                   const isSelected = selectedIds.has(lot.id);
                   return (
                     <tr
@@ -264,9 +281,20 @@ export default function LotsPage({ store, navigate }) {
                       </td>
 
                       <td className="px-4 py-3 whitespace-nowrap">
+                        <span className={`font-semibold ${actualProfit >= 0 ? 'text-emerald-600' : 'text-rose-500'}`}>
+                          {actualProfit >= 0 ? '+' : ''}{fmt.thb(actualProfit)}
+                        </span>
+                      </td>
+
+                      <td className="px-4 py-3 whitespace-nowrap">
                         <span className={`font-medium ${margin >= 0 ? 'text-emerald-600' : 'text-rose-500'}`}>
                           {fmt.pct(margin)}
                         </span>
+                        {soldCount > 0 && (
+                          <span className={`block text-xs ${actualMargin >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                            จริง {fmt.pct(actualMargin)}
+                          </span>
+                        )}
                       </td>
 
                       <td className="px-4 py-3 whitespace-nowrap text-right">
@@ -309,6 +337,9 @@ export default function LotsPage({ store, navigate }) {
                     </td>
                     <td className="px-4 py-3 text-sm font-semibold text-emerald-600">
                       {(() => { const p = sorted.reduce((s, r) => s + r.projectedProfit, 0); return `${p >= 0 ? '+' : ''}${fmt.thb(p)}`; })()}
+                    </td>
+                    <td className="px-4 py-3 text-sm font-semibold text-emerald-600">
+                      {(() => { const p = sorted.reduce((s, r) => s + r.actualProfit, 0); return `${p >= 0 ? '+' : ''}${fmt.thb(p)}`; })()}
                     </td>
                     <td colSpan={2} />
                   </tr>

@@ -11,7 +11,14 @@
       "Bash(npx tsc *)",
       "Bash(npx vite *)",
       "Bash(node_modules/.bin/vite build *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "mcp__Claude_in_Chrome__navigate",
+      "mcp__Claude_in_Chrome__computer",
+      "Bash(firebase --version)",
+      "Bash(firebase projects:list)",
+      "Bash(firebase login:list)",
+      "Bash(firebase login *)",
+      "Bash(jobs -l)"
     ]
   }
 }

@@ -1,0 +1,19 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // เจ้าของแอปคนเดียวเท่านั้นที่อ่าน/เขียนข้อมูลได้
+    function isOwner() {
+      return request.auth != null
+          && request.auth.token.email == 'chayut@gmail.com';
+    }
+
+    match /lots/{docId}         { allow read, write: if isOwner(); }
+    match /items/{docId}        { allow read, write: if isOwner(); }
+    match /catalogItems/{docId} { allow read, write: if isOwner(); }
+
+    // ปฏิเสธทุก path ที่ไม่ได้ระบุไว้ข้างบน
+    match /{document=**} { allow read, write: if false; }
+  }
+}

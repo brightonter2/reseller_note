@@ -1,8 +1,9 @@
 import { useState, useMemo } from 'react';
-import { Plus, Search, SlidersHorizontal, X, CheckSquare, Square } from 'lucide-react';
+import { Plus, Search, SlidersHorizontal, X, CheckSquare, Square, LayoutGrid, List } from 'lucide-react';
 import Modal from '../components/Modal';
 import ItemForm from '../components/ItemForm';
 import ItemCard from '../components/ItemCard';
+import ItemRow from '../components/ItemRow';
 import collections from '../data/uvuCollections.json';
 import { ITEM_STATUSES } from '../components/StatusBadge';
 
@@ -20,6 +21,7 @@ export default function ItemsPage({ store, navigate }) {
   const [filterLot,       setFilterLot]       = useState('');
   const [filterDrop,      setFilterDrop]      = useState('');
   const [sortBy,          setSortBy]          = useState('newest');
+  const [viewMode,        setViewMode]        = useState('grid');
 
   // Multi-select
   const [selectMode,    setSelectMode]    = useState(false);
@@ -46,9 +48,15 @@ export default function ItemsPage({ store, navigate }) {
     if (filterDrop)      list = list.filter(i => i.collectionId === filterDrop);
 
     return [...list].sort((a, b) => {
-      if (sortBy === 'newest')     return new Date(b.createdAt) - new Date(a.createdAt);
+      if (sortBy === 'newest') {
+        const aDate = lotMap[a.lotId]?.orderDate || a.createdAt;
+        const bDate = lotMap[b.lotId]?.orderDate || b.createdAt;
+        return new Date(bDate) - new Date(aDate);
+      }
       if (sortBy === 'price-asc')  return (a.listingPriceTHB || 0) - (b.listingPriceTHB || 0);
       if (sortBy === 'price-desc') return (b.listingPriceTHB || 0) - (a.listingPriceTHB || 0);
+      if (sortBy === 'sold-newest') return new Date(b.saleDate || 0) - new Date(a.saleDate || 0);
+      if (sortBy === 'sold-oldest') return new Date(a.saleDate || 0) - new Date(b.saleDate || 0);
       return 0;
     });
   }, [items, search, filterStatus, filterSize, filterCondition, filterLot, filterDrop, sortBy, lotMap]);
@@ -107,6 +115,15 @@ export default function ItemsPage({ store, navigate }) {
     setEditItem(null);
   }
 
+  function changeStatus(s) {
+    setFilterStatus(s);
+    if (s === 'ขายแล้ว') {
+      setSortBy('sold-newest');
+    } else if (sortBy.startsWith('sold-')) {
+      setSortBy('newest');
+    }
+  }
+
   function clearFilters() {
     setFilterStatus('ทั้งหมด');
     setFilterSize('');
@@ -161,6 +178,22 @@ export default function ItemsPage({ store, navigate }) {
             </button>
           )}
         </div>
+        <div className="flex rounded-lg border border-slate-200 bg-white overflow-hidden">
+          <button
+            onClick={() => setViewMode('grid')}
+            className={`px-2.5 py-2 transition-colors ${viewMode === 'grid' ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:bg-slate-50'}`}
+            title="มุมมองการ์ด"
+          >
+            <LayoutGrid size={16} />
+          </button>
+          <button
+            onClick={() => setViewMode('list')}
+            className={`px-2.5 py-2 transition-colors ${viewMode === 'list' ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:bg-slate-50'}`}
+            title="มุมมองรายการ"
+          >
+            <List size={16} />
+          </button>
+        </div>
         <button
           onClick={() => setShowFilters(!showFilters)}
           className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-sm font-medium transition-colors
@@ -174,7 +207,7 @@ export default function ItemsPage({ store, navigate }) {
       {/* Status quick filter pills */}
       <div className="flex gap-1.5 overflow-x-auto scrollbar-hide">
         {STATUS_OPTS.map(s => (
-          <button key={s} onClick={() => setFilterStatus(s)}
+          <button key={s} onClick={() => changeStatus(s)}
             className={`shrink-0 px-3 py-1.5 rounded-full text-sm font-medium transition-colors
               ${filterStatus === s ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}`}>
             {s}
@@ -224,9 +257,11 @@ export default function ItemsPage({ store, navigate }) {
             <div>
               <label className="label inline-block mr-2">เรียงตาม</label>
               <select className="input w-auto inline-block" value={sortBy} onChange={e => setSortBy(e.target.value)}>
-                <option value="newest">ล่าสุด</option>
+                <option value="newest">วันที่สั่งล่าสุด</option>
                 <option value="price-desc">ราคาสูง→ต่ำ</option>
                 <option value="price-asc">ราคาต่ำ→สูง</option>
+                {filterStatus === 'ขายแล้ว' && <option value="sold-newest">วันที่ขายล่าสุด</option>}
+                {filterStatus === 'ขายแล้ว' && <option value="sold-oldest">วันที่ขายเก่าสุด</option>}
               </select>
             </div>
             {activeFilters > 0 && (
@@ -265,6 +300,29 @@ export default function ItemsPage({ store, navigate }) {
           {(search || activeFilters > 0) && (
             <button onClick={clearFilters} className="btn-secondary mt-3 text-sm">ล้างฟิลเตอร์</button>
           )}
+        </div>
+      ) : viewMode === 'list' ? (
+        <div className={`flex flex-col gap-2 ${selectMode ? 'pb-24' : ''}`}>
+          {filtered.map(item => {
+            const lot = lotMap[item.lotId];
+            const allLotItems = items.filter(i => i.lotId === item.lotId);
+            return (
+              <ItemRow
+                key={item.id}
+                item={item}
+                lot={lot}
+                allLotItems={allLotItems}
+                useEstimate={lot?.useEstimate && !lot?.thaiShippingTHB}
+                onEdit={(i) => { setEditItem(i); setShowForm(true); }}
+                onDelete={(id) => { if (confirm('ลบสินค้านี้?')) store.deleteItem(id); }}
+                onUnmarkSold={store.unmarkSold}
+                onViewLot={id => navigate('lot-detail', id)}
+                selectable={selectMode}
+                selected={selectedIds.has(item.id)}
+                onSelect={() => toggleSelect(item.id)}
+              />
+            );
+          })}
         </div>
       ) : (
         <div className={`grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 ${selectMode ? 'pb-24' : ''}`}>
